@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vibe Light Toolbar</title>
+    <link rel="stylesheet" href="toolbar.css" />
+  </head>
+  <body>
+    <div id="widget" class="status-widget">
+      <button id="dragHandle" class="status-widget__handle" type="button" aria-label="拖动状态栏">
+        <span class="status-widget__dot" id="statusDot"></span>
+        <span id="statusText" class="status-widget__text">Vibe Light</span>
+      </button>
+      <button id="closeButton" class="status-widget__close" type="button" aria-label="关闭灯带">
+        ×
+      </button>
+    </div>
+    <script src="toolbar.js"></script>
+  </body>
+</html>

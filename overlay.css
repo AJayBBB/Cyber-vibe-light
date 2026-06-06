@@ -1,0 +1,239 @@
+:root {
+  --light-color: #4c8dff;
+  --light-glow: rgba(76, 141, 255, 0.5);
+  --edge-thickness: 10px;
+  --light-soft: rgba(76, 141, 255, 0.26);
+  --light-mid: rgba(76, 141, 255, 0.56);
+  --light-outer: rgba(68, 127, 230, 0.96);
+  --light-body: rgba(90, 151, 255, 0.72);
+  --light-inner: rgba(137, 180, 255, 0.18);
+  --light-core: rgba(120, 172, 255, 0.9);
+  --light-bloom: rgba(76, 141, 255, 0.24);
+  --light-haze: rgba(76, 141, 255, 0.1);
+  --orbit-duration: 18s;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+body {
+  pointer-events: none;
+}
+
+.edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.82;
+  overflow: hidden;
+}
+
+.edge::before,
+.edge::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+  border-radius: 999px;
+}
+
+.edge::before {
+  inset: 0;
+  border-radius: 0;
+  background: linear-gradient(
+    var(--edge-gradient-angle, 180deg),
+    var(--light-outer) 0%,
+    var(--light-body) 44%,
+    var(--light-soft) 72%,
+    var(--light-inner) 100%
+  );
+}
+
+body[data-side="right"] .edge::before {
+  --edge-gradient-angle: 270deg;
+}
+
+body[data-side="bottom"] .edge::before {
+  --edge-gradient-angle: 0deg;
+}
+
+body[data-side="left"] .edge::before {
+  --edge-gradient-angle: 90deg;
+}
+
+.edge::after {
+  display: none;
+}
+
+body[data-mode="breathe"] .edge {
+  animation: glow-breathe 6s ease-in-out infinite;
+}
+
+body[data-mode="solid"] .edge {
+  animation: none;
+}
+
+body[data-status="error"] .edge {
+  animation: error-blink 1s steps(2, end) infinite;
+}
+
+body[data-mode="snake"] .edge::after {
+  display: block;
+  opacity: 0;
+  background:
+    linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.62) 42%, rgba(255, 255, 255, 0.88) 50%, rgba(255, 255, 255, 0.62) 58%, transparent 100%);
+}
+
+body[data-mode="snake"][data-side="top"] .edge::after,
+body[data-mode="snake"][data-side="bottom"] .edge::after {
+  top: 0;
+  bottom: 0;
+  width: 14%;
+}
+
+body[data-mode="snake"][data-side="top"] .edge::after {
+  left: -20%;
+  animation: preview-runner-top var(--orbit-duration) linear infinite;
+}
+
+body[data-mode="snake"][data-side="bottom"] .edge::after {
+  right: -20%;
+  animation: preview-runner-bottom var(--orbit-duration) linear infinite;
+}
+
+body[data-mode="snake"][data-side="left"] .edge::after,
+body[data-mode="snake"][data-side="right"] .edge::after {
+  left: 0;
+  right: 0;
+  height: 14%;
+  background:
+    linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.62) 42%, rgba(255, 255, 255, 0.88) 50%, rgba(255, 255, 255, 0.62) 58%, transparent 100%);
+}
+
+body[data-mode="snake"][data-side="right"] .edge::after {
+  top: -20%;
+  animation: preview-runner-right var(--orbit-duration) linear infinite;
+}
+
+body[data-mode="snake"][data-side="left"] .edge::after {
+  bottom: -20%;
+  animation: preview-runner-left var(--orbit-duration) linear infinite;
+}
+
+@keyframes glow-breathe {
+  0%,
+  100% {
+    opacity: 0.68;
+  }
+
+  50% {
+    opacity: 0.86;
+  }
+}
+
+@keyframes error-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0.28;
+  }
+}
+
+@keyframes preview-runner-top {
+  0% {
+    left: -20%;
+    opacity: 0;
+  }
+
+  3%,
+  22% {
+    opacity: 0.76;
+  }
+
+  25% {
+    left: 102%;
+    opacity: 0;
+  }
+
+  25.1%,
+  100% {
+    left: 102%;
+    opacity: 0;
+  }
+}
+
+@keyframes preview-runner-right {
+  0%,
+  24.9% {
+    top: -20%;
+    opacity: 0;
+  }
+
+  28%,
+  47% {
+    opacity: 0.76;
+  }
+
+  50% {
+    top: 102%;
+    opacity: 0;
+  }
+
+  50.1%,
+  100% {
+    top: 102%;
+    opacity: 0;
+  }
+}
+
+@keyframes preview-runner-bottom {
+  0%,
+  49.9% {
+    right: -20%;
+    opacity: 0;
+  }
+
+  53%,
+  72% {
+    opacity: 0.76;
+  }
+
+  75% {
+    right: 102%;
+    opacity: 0;
+  }
+
+  75.1%,
+  100% {
+    right: 102%;
+    opacity: 0;
+  }
+}
+
+@keyframes preview-runner-left {
+  0%,
+  74.9% {
+    bottom: -20%;
+    opacity: 0;
+  }
+
+  78%,
+  97% {
+    opacity: 0.76;
+  }
+
+  100% {
+    bottom: 102%;
+    opacity: 0;
+  }
+}

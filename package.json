@@ -1,0 +1,17 @@
+{
+  "name": "vibe-light-utools-plugin",
+  "version": "0.1.0",
+  "description": "uTools 桌面灯带插件壳层与设置面板",
+  "private": true,
+  "main": "index.html",
+  "scripts": {
+    "check": "echo \"静态插件壳层，无构建步骤\""
+  },
+  "keywords": [
+    "utools",
+    "desktop",
+    "light",
+    "plugin"
+  ],
+  "license": "UNLICENSED"
+}

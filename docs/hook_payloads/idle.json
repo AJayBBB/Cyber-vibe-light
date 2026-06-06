@@ -1,0 +1,21 @@
+{
+  "version": "2026-06-04",
+  "event": "status_changed",
+  "status": "idle",
+  "timestamp": "2026-06-04T03:00:00Z",
+  "message": "Vibe Light is idle and waiting for the next task.",
+  "source": {
+    "app": "codex",
+    "sender": "python-test-sender",
+    "transport": "http"
+  },
+  "context": {
+    "session_id": "sample-idle",
+    "sequence": 1
+  },
+  "payload": {
+    "phase": "standby",
+    "active_task": null,
+    "hint": "Safe to dim the desktop light."
+  }
+}

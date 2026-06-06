@@ -1,0 +1,21 @@
+{
+  "main": "index.html",
+  "logo": "logo.png",
+  "preload": "preload.js",
+  "pluginSetting": {
+    "single": true,
+    "height": 760
+  },
+  "features": [
+    {
+      "code": "vibe-light-settings",
+      "explain": "打开 Vibe Light 主设置面板",
+      "cmds": [
+        "氛围灯编程",
+        "桌面灯带",
+        "Vibe Code",
+        "Vibe Light"
+      ]
+    }
+  ]
+}

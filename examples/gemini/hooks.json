@@ -1,0 +1,52 @@
+{
+  "hooks": {
+    "BeforeAgent": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "name": "vibe-light-thinking-before-agent",
+            "type": "command",
+            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"gemini\",\"status\":\"thinking\",\"event\":\"BeforeAgent\"}' || true"
+          }
+        ]
+      }
+    ],
+    "BeforeTool": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "name": "vibe-light-thinking-before-tool",
+            "type": "command",
+            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"gemini\",\"status\":\"thinking\",\"event\":\"BeforeTool\"}' || true"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "name": "vibe-light-approval-notification",
+            "type": "command",
+            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"gemini\",\"status\":\"approval\",\"event\":\"Notification\"}' || true"
+          }
+        ]
+      }
+    ],
+    "AfterAgent": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "name": "vibe-light-idle-after-agent",
+            "type": "command",
+            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"gemini\",\"status\":\"idle\",\"event\":\"AfterAgent\"}' || true"
+          }
+        ]
+      }
+    ]
+  }
+}

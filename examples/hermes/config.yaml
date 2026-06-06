@@ -1,0 +1,24 @@
+hooks:
+  on_session_start:
+    - command: "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"hermes\",\"status\":\"idle\",\"event\":\"on_session_start\"}' || true"
+      timeout: 5
+
+  pre_llm_call:
+    - command: "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"hermes\",\"status\":\"thinking\",\"event\":\"pre_llm_call\"}' || true"
+      timeout: 5
+
+  pre_tool_call:
+    - matcher: ".*"
+      command: "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"hermes\",\"status\":\"thinking\",\"event\":\"pre_tool_call\"}' || true"
+      timeout: 5
+
+  post_tool_call:
+    - matcher: ".*"
+      command: "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"hermes\",\"status\":\"idle\",\"event\":\"post_tool_call\"}' || true"
+      timeout: 5
+
+  subagent_stop:
+    - command: "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"hermes\",\"status\":\"idle\",\"event\":\"subagent_stop\"}' || true"
+      timeout: 5
+
+hooks_auto_accept: false

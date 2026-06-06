@@ -1,0 +1,21 @@
+{
+  "version": "2026-06-04",
+  "event": "status_changed",
+  "status": "thinking",
+  "timestamp": "2026-06-04T03:00:03Z",
+  "message": "Vibe Light is processing a task update.",
+  "source": {
+    "app": "codex",
+    "sender": "python-test-sender",
+    "transport": "http"
+  },
+  "context": {
+    "session_id": "sample-thinking",
+    "sequence": 2
+  },
+  "payload": {
+    "phase": "processing",
+    "progress_text": "Analyzing the next step",
+    "hint": "Keep the ambient light animated."
+  }
+}

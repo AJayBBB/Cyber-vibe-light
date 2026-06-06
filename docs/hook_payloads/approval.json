@@ -1,0 +1,24 @@
+{
+  "version": "2026-06-04",
+  "event": "status_changed",
+  "status": "approval",
+  "timestamp": "2026-06-04T03:00:06Z",
+  "message": "Vibe Light needs manual approval to continue.",
+  "source": {
+    "app": "claude_code",
+    "sender": "python-test-sender",
+    "transport": "http"
+  },
+  "context": {
+    "session_id": "sample-approval",
+    "sequence": 3
+  },
+  "payload": {
+    "phase": "blocked",
+    "approval": {
+      "required": true,
+      "title": "Confirm the next action",
+      "description": "Waiting for a user decision before proceeding."
+    }
+  }
+}
