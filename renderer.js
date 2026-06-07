@@ -23,13 +23,13 @@
     hookPath: "/hook",
     hookUrl: "http://127.0.0.1:3030/hook",
     lighting: {
-      edgeThickness: 10,
+      edgeThickness: 18,
       animationMode: "breathe"
     },
     providerActive: "codex",
     providerThemes: {
       codex: {
-        idle: "#4C8DFF",
+        idle: "#2DD4FF",
         thinking: "#FF61C8",
         input: "#3DDC84",
         error: "#FF4D5F"

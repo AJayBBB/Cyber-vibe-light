@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"claude_code\",\"status\":\"thinking\",\"event\":\"UserPromptSubmit\"}' || true"
+            "command": "python3 ~/.claude/vibe-light/hook.py thinking claude_code"
           }
         ]
       }
@@ -15,7 +15,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"claude_code\",\"status\":\"thinking\",\"event\":\"PreToolUse\"}' || true"
+            "command": "python3 ~/.claude/vibe-light/hook.py thinking claude_code"
           }
         ]
       }
@@ -25,7 +25,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"claude_code\",\"status\":\"approval\",\"event\":\"PermissionRequest\"}' || true"
+            "command": "python3 ~/.claude/vibe-light/hook.py approval claude_code"
           }
         ]
       }
@@ -35,7 +35,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"claude_code\",\"status\":\"idle\",\"event\":\"Stop\"}' || true"
+            "command": "python3 ~/.claude/vibe-light/hook.py idle claude_code"
           }
         ]
       }
@@ -45,7 +45,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"claude_code\",\"status\":\"error\",\"event\":\"StopFailure\"}' || true"
+            "command": "python3 ~/.claude/vibe-light/hook.py error claude_code"
           }
         ]
       }
@@ -55,7 +55,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"claude_code\",\"status\":\"error\",\"event\":\"PostToolUseFailure\"}' || true"
+            "command": "python3 ~/.claude/vibe-light/hook.py error claude_code"
           }
         ]
       }

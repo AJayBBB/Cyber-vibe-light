@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"hermes\",\"status\":\"thinking\",\"event\":\"UserPromptSubmit\"}' || true"
+            "command": "python3 ~/.hermes/vibe-light/hook.py thinking hermes"
           }
         ]
       }
@@ -15,7 +15,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"hermes\",\"status\":\"thinking\",\"event\":\"PreToolUse\"}' || true"
+            "command": "python3 ~/.hermes/vibe-light/hook.py thinking hermes"
           }
         ]
       }
@@ -25,7 +25,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"hermes\",\"status\":\"approval\",\"event\":\"PermissionRequest\"}' || true"
+            "command": "python3 ~/.hermes/vibe-light/hook.py approval hermes"
           }
         ]
       }
@@ -35,7 +35,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"hermes\",\"status\":\"idle\",\"event\":\"Stop\"}' || true"
+            "command": "python3 ~/.hermes/vibe-light/hook.py idle hermes"
           }
         ]
       }
@@ -45,7 +45,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"hermes\",\"status\":\"error\",\"event\":\"Error\"}' || true"
+            "command": "python3 ~/.hermes/vibe-light/hook.py error hermes"
           }
         ]
       }

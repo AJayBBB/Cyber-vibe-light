@@ -1,404 +1,225 @@
-以下是各 AI 编程工具 Hooks 支持情况的完整梳理，以及适配你灯带接口 http://127.0.0.1:3030/hook 的配置详情。
+# Vibe Light Hook 配置示例
 
-总体对比
-表格
+本目录包含各 AI 编程工具的 Hook 配置示例，用于将 Vibe Light 桌面氛围灯集成到你的开发工作流中。
 
+## 快速开始
 
+📖 **[完整安装指南](SETUP.md)** — 一步步指导如何为各个 AI 工具配置 Hook
 
-工具
-支持 Hooks
-配置文件位置
-事件数量
-Hook 类型
-开启方式
-Claude Code
-✅
-~/.claude/settings.json
-27 个
-command / http / prompt / agent
-自动加载，首次需信任
-Gemini CLI
-✅
-~/.gemini/settings.json
-11 个
-command
-hooksConfig.enabled: true
-OpenCode
-✅
-opencode.json + 插件目录
-20+ 个
-TypeScript/JS 插件
-plugin 数组配置
-OpenClaw
-✅
-~/.openclaw/hooks/<name>/
-8 个
-TypeScript handler
-openclaw hooks enable
-Hermes
-✅
-~/.hermes/config.yaml
-10+ 个
-shell command
---accept-hooks 或环境变量
-Codex
-✅
-~/.codex/hooks.json
-6 个
-command
-/hooks 信任
+🐍 **[Python 工具集](python/README.md)** — 跨平台 Hook 脚本 + 交互式测试工具
 
-1. Claude Code
-支持状态：✅ 完整支持，功能最丰富
-配置文件位置
-全局：~/.claude/settings.json
-项目级：.claude/settings.json（可提交到 git）
-项目本地：.claude/settings.local.json（不提交）
-企业级：Managed policy（最高优先级）
-支持的事件（27 个）
-SessionStart, SessionEnd, PreToolUse, PostToolUse, PostToolUseFailure, PermissionRequest, SubagentStart, SubagentStop, PreCompact, UserPromptSubmit, Stop, Notification, Setup 等
-Hook 类型
-command：执行 shell 命令（最常用）
-http：POST 到 HTTP 端点（2026 年 2 月新增）
-prompt：用 LLM 评估决策
-agent：派生子 agent 做深度验证
-适配灯带的配置示例
-JSON
+## 支持的 AI 工具
 
+| 工具 | Hook 方式 | 配置文件 | 开启方式 |
+|------|----------|---------|---------|
+| **Codex** | Python 脚本 | `~/.codex/hooks.json` | `/hooks` 信任命令 |
+| **Claude Code** | Python 脚本 | `~/.claude/settings.json` | 自动加载 |
+| **Gemini CLI** | Python 脚本 | `~/.gemini/settings.json` | `hooksConfig.enabled: true` |
+| **Hermes** | Python 脚本 | `~/.hermes/config.yaml` | `--accept-hooks` |
+| **OpenCode** | TypeScript 插件 | `.opencode/plugins/` | `plugin` 数组配置 |
+| **OpenClaw** | TypeScript Handler | `~/.openclaw/hooks/` | `openclaw hooks enable` |
 
+## 配置方式对比
+
+### 使用 Python hook.py（推荐）
+
+**优势：**
+- ✅ 跨平台（macOS/Linux）
+- ✅ 无需处理复杂的 shell 转义
+- ✅ 配置简洁易读
+- ✅ 零外部依赖（仅需 Python 3）
+
+**适用于：** Codex、Claude Code、Gemini、Hermes
+
+**配置示例：**
+
+```json
 {
   "hooks": {
-    "SessionStart": [
-      {
-        "matcher": "startup",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"claude\",\"status\":\"idle\",\"event\":\"SessionStart\"}' || true"
-          }
-        ]
-      }
-    ],
     "UserPromptSubmit": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"claude\",\"status\":\"thinking\",\"event\":\"UserPromptSubmit\"}' || true"
-          }
-        ]
-      }
-    ],
-    "PreToolUse": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"claude\",\"status\":\"thinking\",\"event\":\"PreToolUse\"}' || true"
-          }
-        ]
-      }
-    ],
-    "PermissionRequest": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"claude\",\"status\":\"approval\",\"event\":\"PermissionRequest\"}' || true"
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"claude\",\"status\":\"idle\",\"event\":\"Stop\"}' || true"
+            "command": "python3 ~/.codex/vibe-light/hook.py thinking codex"
           }
         ]
       }
     ]
   }
 }
+```
 
-关键特性
-matcher 过滤：可以精确匹配工具名，如 "Bash", "Write|Edit", "mcp__memory__.*"
-可阻塞操作：PreToolUse 中退出码为 2 可阻止工具执行
-环境变量：CLAUDE_PROJECT_DIR 指向项目根目录
+### 使用 TypeScript 插件
 
-2. Gemini CLI
-支持状态：✅ 支持，配置相对简单
-配置文件位置
-~/.gemini/settings.json（全局）
-项目级：.gemini/settings.json
-支持的事件（11 个）
-BeforeTool, AfterTool, BeforeAgent, AfterAgent, Notification, SessionStart, SessionEnd, PreCompress, BeforeModel, AfterModel, BeforeToolSelection
-启用方式
-在 settings.json 中确保：
-JSON
+**适用于：** OpenCode、OpenClaw
 
+这些工具使用原生 TypeScript/JavaScript 插件系统，直接通过 `fetch()` 调用 HTTP API，无需外部脚本。
 
+参考：
+- [opencode/README.md](opencode/README.md)
+- [openclaw/README.md](openclaw/README.md)
+
+## 目录结构
+
+```
+examples/
+├── SETUP.md                    # 📖 完整安装指南
+├── README.md                   # 本文件
+├── python/
+│   ├── hook.py                 # 🐍 跨平台 Hook 脚本
+│   ├── test_hook.py            # 🧪 交互式测试工具
+│   └── README.md               # Python 工具文档
+├── codex/
+│   ├── hooks.json              # Codex Hook 配置（Python 版）
+│   └── README.md
+├── claude_code/
+│   ├── hooks.json              # Claude Code Hook 配置（Python 版）
+│   ├── settings.json           # macOS/Linux 设置示例
+│   └── README.md
+├── gemini/
+│   ├── hooks.json              # Gemini Hook 配置（Python 版）
+│   ├── settings.json
+│   └── README.md
+├── hermes/
+│   ├── hooks.json              # Hermes Hook 配置（Python 版）
+│   └── README.md
+├── opencode/
+│   ├── plugins/
+│   │   └── vibe-light.ts       # OpenCode TypeScript 插件
+│   ├── opencode.json
+│   └── README.md
+└── openclaw/
+    ├── vibe-light/
+    │   ├── HOOK.md             # Hook 元数据
+    │   └── handler.ts          # TypeScript Handler
+    └── README.md
+```
+
+## 状态映射
+
+所有配置都将 AI 工具的事件映射到 4 种视觉状态：
+
+| 状态 | 颜色 | 触发时机 |
+|------|------|---------|
+| `idle` | 🔵 蓝色 | 会话开始、任务完成、停止 |
+| `thinking` | 🟣 粉色 | 用户输入、AI 思考、工具调用 |
+| `approval` | 🟢 绿色 | 等待权限确认、需要用户输入 |
+| `error` | 🔴 红色 | 执行失败、网络异常 |
+
+## 快速测试
+
+### 1. 启动 Vibe Light
+
+在 uTools 中：
+1. 输入 `Vibe Light` 或 `氛围灯编程`
+2. 点击"启动"按钮
+3. 确认 Hook 服务器运行在 `http://127.0.0.1:3030/hook`
+
+### 2. 测试连接
+
+使用交互式测试工具：
+
+```bash
+cd python
+python3 test_hook.py
+```
+
+或手动发送测试请求：
+
+```bash
+python3 python/hook.py thinking
+python3 python/hook.py approval
+python3 python/hook.py idle
+```
+
+### 3. 配置 AI 工具
+
+按照 [SETUP.md](SETUP.md) 为你使用的 AI 工具配置 Hook。
+
+## 技术细节
+
+### Hook Payload 格式
+
+所有 Hook 发送的 JSON payload 格式：
+
+```json
 {
-  "hooksConfig": {
-    "enabled": true
-  }
+  "provider": "codex",
+  "status": "thinking",
+  "event": "UserPromptSubmit"
 }
+```
 
-适配灯带的配置示例
-JSON
+**字段说明：**
+- `provider` — AI 工具标识（codex/claude_code/gemini/hermes/opencode/openclaw）
+- `status` — 视觉状态（idle/thinking/approval/error）
+- `event` — 原始事件名称（供调试和日志使用）
 
+### 支持的事件数量
 
-{
-  "hooksConfig": {
-    "enabled": true,
-    "notifications": true
-  },
-  "hooks": {
-    "SessionStart": [
-      {
-        "type": "command",
-        "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"gemini\",\"status\":\"idle\",\"event\":\"SessionStart\"}' || true"
-      }
-    ],
-    "BeforeTool": [
-      {
-        "type": "command",
-        "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"gemini\",\"status\":\"thinking\",\"event\":\"BeforeTool\"}' || true"
-      }
-    ],
-    "AfterTool": [
-      {
-        "type": "command",
-        "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"gemini\",\"status\":\"idle\",\"event\":\"AfterTool\"}' || true"
-      }
-    ],
-    "Notification": [
-      {
-        "type": "command",
-        "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"gemini\",\"status\":\"approval\",\"event\":\"Notification\"}' || true"
-      }
-    ]
-  }
-}
+各工具支持的 Hook 事件数量：
 
-关键特性
-BeforeTool 可以阻塞工具调用
-AfterTool 仅用于观察，不能阻塞或修改结果
-每个 hook 通过 type: "command" 执行，接收 JSON payload  via stdin
+- **OpenCode**: 20+ 个事件（插件 SDK）
+- **Gemini CLI**: 7 个事件
+- **Hermes**: 8 个事件
+- **OpenClaw**: 8-12 个事件
+- **Claude Code**: 6+3 个事件
+- **Codex**: 6 个事件
 
-3. OpenCode
-支持状态：✅ 支持，但采用插件架构而非 JSON 配置
-配置文件位置
-全局配置：~/.config/opencode/opencode.json
-项目配置：opencode.json
-插件目录：~/.config/opencode/plugins/ 或 .opencode/plugin/
-支持的事件（20+ 个）
-Session 事件：session.created, session.deleted, session.idle, session.compacted, session.status, session.updated
-Tool 事件：tool.execute.before, tool.execute.after
-Message 事件：message.updated, message.removed, message.part.updated
-Permission 事件：permission.asked, permission.replied, permission.updated
-File 事件：file.edited, file.watcher.updated
-LSP 事件：lsp.client.diagnostics, lsp.updated
-Command 事件：command.executed
-启用方式
-在 opencode.json 中注册插件：
-JSON
+详细事件列表请参考各工具子目录的 README。
 
+## 故障排查
 
-{
-  "plugin": ["./plugins/vibe-light.ts"]
-}
+### Hook 未触发
 
-适配灯带的插件代码
-创建文件 ~/.config/opencode/plugins/vibe-light.ts：
-TypeScript
+1. **检查 Vibe Light 是否启动**
+   ```bash
+   python3 python/hook.py thinking
+   ```
+   观察灯带是否变为粉色。
 
+2. **检查 hook.py 路径**
+   ```bash
+   ls -la ~/.codex/vibe-light/hook.py
+   ```
 
-import type { Plugin } from "@opencode-ai/plugin"
+3. **检查 Python 路径**
+   ```bash
+   which python3
+   ```
 
-export const VibeLightPlugin: Plugin = async ({ project, client }) => {
-  const sendHook = async (status: string, event: string) => {
-    await fetch("http://127.0.0.1:3030/hook", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ provider: "opencode", status, event })
-    }).catch(() => {})
-  }
+4. **查看各工具的特定要求**
+   - Codex: 必须在 CLI 中信任 Hook 命令
+   - Gemini: 必须启用 `hooksConfig.enabled`
+   - Hermes: 启动时必须传 `--accept-hooks`
 
-  return {
-    "session.created": async () => {
-      await sendHook("idle", "session.created")
-    },
-    "message.updated": async (msg) => {
-      if (msg.role === "user") {
-        await sendHook("thinking", "message.updated")
-      }
-    },
-    "tool.execute.before": async () => {
-      await sendHook("thinking", "tool.execute.before")
-    },
-    "tool.execute.after": async () => {
-      await sendHook("idle", "tool.execute.after")
-    },
-    "permission.asked": async () => {
-      await sendHook("approval", "permission.asked")
-    },
-    "session.idle": async () => {
-      await sendHook("idle", "session.idle")
-    }
-  }
-}
+## 详细配置文档
 
-export default VibeLightPlugin
+各工具的完整事件列表、配置示例和故障排查：
 
-关键特性
-全 SDK 访问：插件可以调用 client.tools.call() 与 MCP 服务器交互
-可修改参数：tool.execute.before 可以修改工具参数，tool.execute.after 可以处理结果
-实验性 config-based hooks：也支持简化的 JSON 配置（file_edited, session_completed），但功能有限
+- [Codex 配置指南](codex/README.md) - 6 个官方事件
+- [Claude Code 配置指南](claude_code/README.md) - 6+3 个事件
+- [Gemini CLI 配置指南](gemini/README.md) - 7 个官方事件
+- [Hermes 配置指南](hermes/README.md) - 8 个官方事件
+- [OpenCode 配置指南](opencode/README.md) - 20+ 个插件事件
+- [OpenClaw 配置指南](openclaw/README.md) - 8-12 个 CLI 事件
 
-4. OpenClaw
-支持状态：✅ 支持，采用 HOOK.md + handler.ts 的插件架构
-配置文件位置
-Hook 目录：~/.openclaw/hooks/<hook-name>/（全局）或 <workspace>/hooks/<hook-name>/（工作区）
-每个 Hook 必须包含：
-HOOK.md（元数据 + 事件订阅）
-handler.ts（处理逻辑）
-支持的事件
-command:new, command:reset, agent:bootstrap, gateway:startup, session 相关事件等
-启用方式
-bash
+## 相关资源
 
+- **主项目文档**: [../README.md](../README.md)
+- **安装指南**: [SETUP.md](SETUP.md)
+- **Python 工具**: [python/README.md](python/README.md)
+- **产品网站**: [../vibe_site/site.html](../vibe_site/site.html)
 
-# 查看可用 hooks
-openclaw hooks list
+## 贡献
 
-# 启用
-openclaw hooks enable vibe-light
+欢迎提交 Issue 和 Pull Request！
 
-# 重启 gateway
-openclaw gateway restart
+- 发现新的 AI 工具支持 Hook？
+- 有更好的配置方案？
+- 发现 Bug 或兼容性问题？
 
-适配灯带的 Hook 配置
-步骤 1：创建目录和文件
-bash
+## 许可证
 
-
-mkdir -p ~/.openclaw/hooks/vibe-light
-
-步骤 2：创建 ~/.openclaw/hooks/vibe-light/HOOK.md
-markdown
-
-
----
-name: vibe-light
-description: "Send status to Vibe Light hook server"
-metadata:
-  { "openclaw": { "emoji": "💡", "events": ["command:new", "command:reset", "agent:bootstrap"] } }
----
-
-# Vibe Light Hook
-
-Sends lifecycle events to the Vibe Light server at 127.0.0.1:3030.
-
-步骤 3：创建 ~/.openclaw/hooks/vibe-light/handler.ts
-TypeScript
-
-
-const handler = async (event) => {
-  const statusMap = {
-    "command:new": "idle",
-    "command:reset": "idle",
-    "agent:bootstrap": "thinking"
-  }
-  
-  const status = statusMap[event.action] || "idle"
-  
-  try {
-    await fetch("http://127.0.0.1:3030/hook", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ 
-        provider: "openclaw", 
-        status, 
-        event: `${event.type}:${event.action}` 
-      })
-    })
-  } catch (e) {
-    // 静默失败，不阻塞主流程
-  }
-}
-
-export default handler
-
-步骤 4：启用
-bash
-
-
-openclaw hooks enable vibe-light
-openclaw hooks check
-
-关键特性
-CLI 管理：list, info, check, enable, disable, install（支持 npm 包分发）
-资格检查：自动检查 bins, env, config 等前置条件
-隔离性：Hook 错误不会崩溃 gateway
-
-5. Hermes (NousResearch)
-支持状态：✅ 支持，配置最简单直接
-配置文件位置
-~/.hermes/config.yaml（或 cli-config.yaml）
-支持的事件
-pre_tool_call, post_tool_call, pre_llm_call, subagent_stop, on_session_start 等
-启用方式
-三种方式（满足其一即可）：
-CLI 启动时加 --accept-hooks 参数
-设置环境变量 HERMES_ACCEPT_HOOKS=1
-在 config.yaml 中设置 hooks_auto_accept: true
-适配灯带的配置示例
-在 ~/.hermes/config.yaml 中添加：
-yaml
-
-
-hooks:
-  on_session_start:
-    - command: "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"hermes\",\"status\":\"idle\",\"event\":\"on_session_start\"}' || true"
-      timeout: 5
-  
-  pre_tool_call:
-    - matcher: ".*"
-      command: "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"hermes\",\"status\":\"thinking\",\"event\":\"pre_tool_call\"}' || true"
-      timeout: 5
-  
-  post_tool_call:
-    - matcher: ".*"
-      command: "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"hermes\",\"status\":\"idle\",\"event\":\"post_tool_call\"}' || true"
-      timeout: 5
-  
-  pre_llm_call:
-    - command: "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"hermes\",\"status\":\"thinking\",\"event\":\"pre_llm_call\"}' || true"
-      timeout: 5
-
-hooks_auto_accept: false  # 首次使用时需要手动同意，设为 true 则自动接受
-
-关键特性
-YAML 配置：最简洁的配置方式
-同意模型：每个 (event, command) 组合首次使用时需要用户批准，批准后写入 ~/.hermes/shell-hooks-allowlist.json
-脚本编辑静默信任：修改脚本内容不会使同意失效（基于命令字符串而非文件哈希）
-诊断命令：hermes hooks list, hermes hooks test, hermes hooks doctor, hermes hooks revoke
-
-6. Codex（已确认）
-支持状态：✅ 实验性支持，6 个事件
-配置文件位置
-~/.codex/hooks.json
-支持的事件
-SessionStart, UserPromptSubmit, PreToolUse, PostToolUse, PermissionRequest, Stop
-启用方式
-在 Codex 中输入 /hooks 并信任命令。
-
-给你的建议
-如果你想让所有工具都接入同一个灯带接口，推荐采用以下策略：
-Claude Code / Gemini / Hermes / Codex：这些工具都支持 command 类型的 hook，直接 curl 到你的 127.0.0.1:3030/hook 即可，配置方式类似。
-OpenCode：需要写一个 TypeScript 插件，但功能最强大（可以修改参数、访问 SDK）。
-OpenClaw：需要维护 HOOK.md + handler.ts 文件结构，适合通过 npm 分发 hook 包。
-如果你的灯带服务端需要区分不同工具，可以在 payload 中通过 provider 字段识别（如 "claude", "gemini", "opencode", "openclaw", "hermes", "codex"）。
-另外，Codex 的 Error 事件确实不存在，Claude Code 也没有专门的 Error hook，如果需要在网络/API 出错时改变灯带颜色，建议在服务端做心跳超时检测（如 30 秒无事件自动设为 error）。
+MIT License

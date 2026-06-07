@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"codex\",\"status\":\"idle\",\"event\":\"SessionStart\"}' || true"
+            "command": "python3 ~/.codex/vibe-light/hook.py idle codex"
           }
         ]
       }
@@ -15,7 +15,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"codex\",\"status\":\"thinking\",\"event\":\"UserPromptSubmit\"}' || true"
+            "command": "python3 ~/.codex/vibe-light/hook.py thinking codex"
           }
         ]
       }
@@ -25,7 +25,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"codex\",\"status\":\"thinking\",\"event\":\"PreToolUse\"}' || true"
+            "command": "python3 ~/.codex/vibe-light/hook.py thinking codex"
           }
         ]
       }
@@ -35,7 +35,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"codex\",\"status\":\"approval\",\"event\":\"PermissionRequest\"}' || true"
+            "command": "python3 ~/.codex/vibe-light/hook.py approval codex"
           }
         ]
       }
@@ -45,7 +45,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"codex\",\"status\":\"idle\",\"event\":\"PostToolUse\"}' || true"
+            "command": "python3 ~/.codex/vibe-light/hook.py idle codex"
           }
         ]
       }
@@ -55,7 +55,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"codex\",\"status\":\"idle\",\"event\":\"Stop\"}' || true"
+            "command": "python3 ~/.codex/vibe-light/hook.py idle codex"
           }
         ]
       }

@@ -54,7 +54,8 @@ body[data-expanded="false"] .status-widget {
   padding: 0;
   border-color: rgba(255, 255, 255, 0.1);
   background: rgba(10, 14, 24, 0.36);
-  transform: scale(0.92);
+  transform: scale(0.15);  /* 30px / 200px = 0.15 (Windows 闪烁修复) */
+  transform-origin: center center;
 }
 
 body[data-hovered="true"] .status-widget {

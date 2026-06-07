@@ -67,7 +67,65 @@ body[data-side="left"] .edge::before {
   --edge-gradient-angle: 90deg;
 }
 
-.edge::after {
+/* Top 边：左上角和右上角填充 */
+body[data-side="top"] .edge::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(
+      circle at top left,
+      var(--light-outer) 0%,
+      var(--light-body) 28%,
+      var(--light-soft) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      circle at top right,
+      var(--light-outer) 0%,
+      var(--light-body) 28%,
+      var(--light-soft) 54%,
+      transparent 100%
+    );
+  background-size: var(--edge-thickness) var(--edge-thickness);
+  background-position: top left, top right;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* Bottom 边：左下角和右下角填充 */
+body[data-side="bottom"] .edge::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(
+      circle at bottom left,
+      var(--light-outer) 0%,
+      var(--light-body) 28%,
+      var(--light-soft) 54%,
+      transparent 100%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      var(--light-outer) 0%,
+      var(--light-body) 28%,
+      var(--light-soft) 54%,
+      transparent 100%
+    );
+  background-size: var(--edge-thickness) var(--edge-thickness);
+  background-position: bottom left, bottom right;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* Right 和 Left 边不需要角落填充 */
+body[data-side="right"] .edge::after,
+body[data-side="left"] .edge::after {
   display: none;
 }
 
@@ -86,8 +144,11 @@ body[data-status="error"] .edge {
 body[data-mode="snake"] .edge::after {
   display: block;
   opacity: 0;
+  /* 强制覆盖角落填充规则 */
   background:
-    linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.62) 42%, rgba(255, 255, 255, 0.88) 50%, rgba(255, 255, 255, 0.62) 58%, transparent 100%);
+    linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.62) 42%, rgba(255, 255, 255, 0.88) 50%, rgba(255, 255, 255, 0.62) 58%, transparent 100%) !important;
+  background-size: auto !important;
+  background-position: initial !important;
 }
 
 body[data-mode="snake"][data-side="top"] .edge::after,
