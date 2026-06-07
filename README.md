@@ -8,11 +8,7 @@ Cyber Vibe Light 是一个面向 AI 编程工作流的 uTools 桌面氛围灯插
 
 当 Agent 正在思考、等待授权、回到空闲或出现错误时，你可以直接从桌面光效看到当前状态，不需要频繁切换窗口确认。
 
-![](img/Snipaste_2026-06-06_16-02-57.png)
-
-![](img/Snipaste_2026-06-06_16-03-19.png)
-
-![](img/Snipaste_2026-06-06_16-03-52.png)
+![](img/Snipaste_2026-06-07_22-27-39.png)
 
 ## 功能亮点
 
@@ -28,6 +24,9 @@ Cyber Vibe Light 是一个面向 AI 编程工作流的 uTools 桌面氛围灯插
 ## 效果演示
 
 ![Vibe Light Demo](docs/demo.gif)
+
+
+![](img/Snipaste_2026-06-07_22-31-07.png)
 
 > 🎬 **演示 GIF**：展示所有四种状态（idle/thinking/approval/error）的灯带和状态栏效果循环
 
@@ -49,6 +48,8 @@ flowchart LR
 ```
 
 插件接收灵活的 JSON payload。状态可从 `status`、`event`、`type`、`phase`、`action`、`payload`、`detail`、`context` 等字段推断；Provider 可从 `provider`、`source.app`、`source.sender`、`client`、`tool` 等字段推断。
+
+![](img/Snipaste_2026-06-07_22-28-54.png)
 
 ## 视觉状态
 
