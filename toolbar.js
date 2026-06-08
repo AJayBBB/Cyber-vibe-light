@@ -110,6 +110,7 @@
     document.documentElement.style.setProperty("--toolbar-color", visualState.meta.color);
     document.documentElement.style.setProperty("--toolbar-glow", visualState.meta.glow);
     document.documentElement.style.setProperty("--toolbar-glow-strong", visualState.meta.glow);
+    document.documentElement.style.setProperty("--vibe-color", visualState.meta.color);
     document.body.dataset.status = visualState.status || "idle";
     if (statusText) {
       statusText.textContent = visualState.label || "Vibe Light";
@@ -131,18 +132,15 @@
   }
 
   if (widget) {
+    // 移除缩小逻辑，保持始终展开
     widget.addEventListener("mouseenter", () => {
       hovering = true;
       document.body.dataset.hovered = "true";
-      setExpanded(true);
     });
 
     widget.addEventListener("mouseleave", () => {
       hovering = false;
       document.body.dataset.hovered = "false";
-      if (!dragging) {
-        setExpanded(false);
-      }
     });
   }
 
@@ -159,7 +157,6 @@
         startScreenX: event.screenX,
         startScreenY: event.screenY,
       };
-      setExpanded(true);
 
       const handleMouseMove = (moveEvent) => {
         if (!dragGesture) {
@@ -181,9 +178,6 @@
         setDragging(false);
         window.removeEventListener("mousemove", handleMouseMove);
         window.removeEventListener("mouseup", handleMouseUp);
-        if (!hovering) {
-          setExpanded(false);
-        }
       };
 
       window.addEventListener("mousemove", handleMouseMove);
@@ -197,7 +191,7 @@
     applyVisualState(window.vibeLightWindow.getCurrentState());
   }
 
-  document.body.dataset.expanded = "false";
+  document.body.dataset.expanded = "true";  // 始终保持展开状态
   document.body.dataset.hovered = "false";
   document.body.dataset.dragging = "false";
   document.body.dataset.status = "idle";

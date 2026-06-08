@@ -10,6 +10,9 @@ Cyber Vibe Light 是一个面向 AI 编程工作流的 uTools 桌面氛围灯插
 
 ![](img/Snipaste_2026-06-07_22-27-39.png)
 
+
+
+
 ## 功能亮点
 
 - 基于 uTools 透明置顶窗口实现桌面四边灯带
@@ -25,8 +28,7 @@ Cyber Vibe Light 是一个面向 AI 编程工作流的 uTools 桌面氛围灯插
 
 ![Vibe Light Demo](docs/demo.gif)
 
-
-![](img/Snipaste_2026-06-07_22-31-07.png)
+![](img/Snipaste_2026-06-07_22-28-54.png)
 
 > 🎬 **演示 GIF**：展示所有四种状态（idle/thinking/approval/error）的灯带和状态栏效果循环
 
@@ -49,7 +51,7 @@ flowchart LR
 
 插件接收灵活的 JSON payload。状态可从 `status`、`event`、`type`、`phase`、`action`、`payload`、`detail`、`context` 等字段推断；Provider 可从 `provider`、`source.app`、`source.sender`、`client`、`tool` 等字段推断。
 
-![](img/Snipaste_2026-06-07_22-28-54.png)
+
 
 ## 视觉状态
 
@@ -96,25 +98,17 @@ Vibe Code
 
 ## 快速测试 Hook
 
-插件启动后，可以发送一条测试事件：
+插件启动后，可以通过 Python 脚本发送测试事件：
 
 ```bash
-curl -s -X POST http://127.0.0.1:3030/hook \
-  -H 'Content-Type: application/json' \
-  -d '{"provider":"codex","status":"thinking","event":"UserPromptSubmit"}'
+python3 scripts/send_hook.py --status thinking --provider codex
 ```
 
-预期返回：
+或运行完整的状态序列演示：
 
-```json
-{
-  "ok": true,
-  "received": "thinking",
-  "mappedStatus": "thinking"
-}
+```bash
+python3 scripts/demo_sequence.py --provider codex --delay 1.5
 ```
-
-如果 JSON 格式错误或 payload 无法解析，插件会映射为 `error` 状态并返回 `400`。
 
 ## Codex Hooks
 
@@ -153,27 +147,42 @@ Vibe Light 通过 Hook 事件支持多个 AI 编程助手：
 <details>
 <summary><b>Claude Code</b></summary>
 
-在 `~/.claude/settings.json` 中添加：
+在 `~/.claude/settings.json` 中添加 HTTP Hook 配置：
 
 ```json
 {
   "hooks": {
     "UserPromptSubmit": [{
       "hooks": [{
-        "type": "command",
-        "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"claude_code\",\"status\":\"thinking\"}' || true"
+        "type": "http",
+        "url": "http://127.0.0.1:3030/hook",
+        "method": "POST",
+        "body": {
+          "provider": "claude_code",
+          "status": "thinking"
+        }
       }]
     }],
     "PermissionRequest": [{
       "hooks": [{
-        "type": "command",
-        "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"claude_code\",\"status\":\"approval\"}' || true"
+        "type": "http",
+        "url": "http://127.0.0.1:3030/hook",
+        "method": "POST",
+        "body": {
+          "provider": "claude_code",
+          "status": "approval"
+        }
       }]
     }],
     "Stop": [{
       "hooks": [{
-        "type": "command",
-        "command": "curl -s -o /dev/null -X POST http://127.0.0.1:3030/hook -H 'Content-Type: application/json' -d '{\"provider\":\"claude_code\",\"status\":\"idle\"}' || true"
+        "type": "http",
+        "url": "http://127.0.0.1:3030/hook",
+        "method": "POST",
+        "body": {
+          "provider": "claude_code",
+          "status": "idle"
+        }
       }]
     }]
   }
@@ -369,19 +378,15 @@ python3 -m unittest discover -s tests -p "test_*.py"
 
 ### Hook 服务器无响应
 
-**手动测试服务器**：
+**测试服务器连接**：
 ```bash
-curl -v -X POST http://127.0.0.1:3030/hook \
-  -H 'Content-Type: application/json' \
-  -d '{"status":"thinking"}'
+python3 scripts/send_hook.py --status idle --print-only
 ```
 
-如果显示 `Connection refused`：
+如果无法连接：
 - 服务器未运行 → 在设置面板点击"启动"
 - 端口 3030 被占用 → 检查是否有其他服务使用此端口
-
-如果显示 `404 Not Found`：
-- 端点路径错误 → 确保路径是 `/hook`（不是 `/hooks` 或 `/api/hook`）
+- 防火墙阻止 → 确保本地 3030 端口未被阻止
 
 ---
 

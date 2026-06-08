@@ -2,6 +2,7 @@
   --toolbar-color: #4c8dff;
   --toolbar-glow: rgba(76, 141, 255, 0.5);
   --toolbar-glow-strong: rgba(76, 141, 255, 0.7);
+  --vibe-color: #4c8dff;
 }
 
 html,
@@ -47,15 +48,6 @@ body[data-expanded="true"] .status-widget {
   background: rgba(10, 14, 24, 0.96);
   border-color: rgba(255, 255, 255, 0.2);
   transform: scale(1);
-}
-
-body[data-expanded="false"] .status-widget {
-  justify-content: center;
-  padding: 0;
-  border-color: rgba(255, 255, 255, 0.1);
-  background: rgba(10, 14, 24, 0.36);
-  transform: scale(0.15);  /* 30px / 200px = 0.15 (Windows 闪烁修复) */
-  transform-origin: center center;
 }
 
 body[data-hovered="true"] .status-widget {
@@ -105,22 +97,12 @@ body[data-status="error"] .status-widget {
   background: var(--toolbar-color);
   box-shadow: 0 0 10px var(--toolbar-glow-strong);
   flex: 0 0 auto;
+  position: relative;
 }
 
 body[data-expanded="true"] .status-widget__dot {
   width: 9px;
   height: 9px;
-}
-
-body[data-expanded="false"] .status-widget__handle {
-  justify-content: center;
-  gap: 0;
-  padding: 0;
-}
-
-body[data-expanded="false"] .status-widget__text,
-body[data-expanded="false"] .status-widget__close {
-  display: none;
 }
 
 .status-widget__text {

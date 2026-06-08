@@ -113,7 +113,77 @@ examples/codex/hooks.json
 | `PermissionRequest` | `approval` |
 | `Stop` | `idle` |
 
-示例里的命令会向 `http://127.0.0.1:3030/hook` 发送 JSON。使用前请先在插件面板点击“启动”。
+示例里的命令会向 `http://127.0.0.1:3030/hook` 发送 JSON。使用前请先在插件面板点击”启动”。
+
+## Hook 配置示例
+
+本项目 `examples/` 目录包含各 AI 编程工具的完整 Hook 配置示例。
+
+### 支持的 AI 工具
+
+| 工具 | Hook 方式 | 配置文件 | 开启方式 |
+|------|----------|---------|---------|
+| **Codex** | Python 脚本 | `~/.codex/hooks.json` | `/hooks` 信任命令 |
+| **Claude Code** | Python 脚本 | `~/.claude/settings.json` | 自动加载 |
+| **Gemini CLI** | Python 脚本 | `~/.gemini/settings.json` | `hooksConfig.enabled: true` |
+| **Hermes** | Python 脚本 | `~/.hermes/config.yaml` | `--accept-hooks` |
+| **OpenCode** | TypeScript 插件 | `.opencode/plugins/` | `plugin` 数组配置 |
+| **OpenClaw** | TypeScript Handler | `~/.openclaw/hooks/` | `openclaw hooks enable` |
+
+### 配置方式
+
+#### 使用 Python hook.py（推荐）
+
+**优势：**
+- ✅ 跨平台（macOS/Linux）
+- ✅ 无需处理复杂的 shell 转义
+- ✅ 配置简洁易读
+- ✅ 零外部依赖（仅需 Python 3）
+
+**适用于：** Codex、Claude Code、Gemini、Hermes
+
+**配置示例：**
+
+```json
+{
+  “hooks”: {
+    “UserPromptSubmit”: [{
+      “hooks”: [{
+        “type”: “command”,
+        “command”: “python3 ~/.codex/vibe-light/hook.py thinking codex”
+      }]
+    }]
+  }
+}
+```
+
+#### 使用 TypeScript 插件
+
+**适用于：** OpenCode、OpenClaw
+
+这些工具使用原生 TypeScript/JavaScript 插件系统，直接通过 `fetch()` 调用 HTTP API。
+
+### 支持的事件数量
+
+- **OpenCode**: 20+ 个事件（插件 SDK）
+- **Gemini CLI**: 7 个事件
+- **Hermes**: 8 个事件
+- **OpenClaw**: 8-12 个事件
+- **Claude Code**: 6+3 个事件
+- **Codex**: 6 个事件
+
+### 详细配置文档
+
+各工具的完整事件列表、配置示例和故障排查：
+
+- [Codex 配置指南](examples/codex/README.md) - 6 个官方事件
+- [Claude Code 配置指南](examples/claude_code/README.md) - 6+3 个事件
+- [Gemini CLI 配置指南](examples/gemini/README.md) - 7 个官方事件
+- [Hermes 配置指南](examples/hermes/README.md) - 8 个官方事件
+- [OpenCode 配置指南](examples/opencode/README.md) - 20+ 个插件事件
+- [OpenClaw 配置指南](examples/openclaw/README.md) - 8-12 个 CLI 事件
+
+完整安装指南：[examples/SETUP.md](examples/SETUP.md)
 
 ## Python 联调
 

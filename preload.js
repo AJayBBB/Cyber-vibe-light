@@ -132,6 +132,8 @@ function handleConfigSideEffects(previousConfig, nextConfig) {
   const thicknessChanged = previousConfig.lighting.edgeThickness !== nextConfig.lighting.edgeThickness;
   const modeChanged = previousConfig.lighting.animationMode !== nextConfig.lighting.animationMode;
   const providerChanged = previousConfig.provider.active !== nextConfig.provider.active;
+
+  // 强制同步视觉状态，确保颜色变化立即生效
   const themesChanged = JSON.stringify(previousConfig.providers) !== JSON.stringify(nextConfig.providers);
   const isRunning = stateStore.getState().server.running;
 
@@ -145,6 +147,7 @@ function handleConfigSideEffects(previousConfig, nextConfig) {
     if (stateStore.getState().windows.overlaysVisible) {
       windowManager.resizeOverlays(nextConfig.lighting.edgeThickness);
     }
+    windowManager.syncVisualState();  // 同时同步颜色
     return Promise.resolve();
   }
 
